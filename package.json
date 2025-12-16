@@ -1,0 +1,16 @@
+{
+  "name": "apptracker-e2e-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "E2E tests for Application Tracker (focus: Today page)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "install:browsers": "playwright install --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.1",
+    "typescript": "^5.5.4"
+  }
+}

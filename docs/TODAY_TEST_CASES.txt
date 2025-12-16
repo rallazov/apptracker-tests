@@ -1,0 +1,71 @@
+TODAY PAGE – USER ACCEPTANCE TEST CASES (PRIMARY PERSONA: WORKING MOM + BUSINESS)
+
+Goal
+The Today page must let a time-fragmented user (kids + business + home projects + nonstop email) regain control in short bursts:
+1) In 30 seconds: see what is urgent
+2) In 2 minutes: clear a chunk of work
+3) In 10 minutes: process triage and schedule the rest
+
+Current Bucket Rules (based on TodayPage.tsx)
+A) Item is hidden if state is DONE or ARCHIVED.
+B) Item is hidden if snoozed_until is after today at 00:00 local time (note: this hides items snoozed to later today too).
+C) Triage bucket if state === TRIAGE.
+D) Now bucket if needs_action === true OR due_date is today or earlier.
+E) Next bucket if due_date is within next 7 days (excluding today) AND needs_action is false.
+F) Waiting bucket for everything else.
+G) Each column displays only the first 25 items (no “View all” UI yet).
+
+Test Data Requirements (fixtures should cover)
+1) TRIAGE unsnoozed
+2) needs_action true, no due_date
+3) due_date overdue
+4) due_date today
+5) due_date in 2–7 days
+6) due_date > 7 days
+7) no due_date and needs_action false
+8) snoozed_until tomorrow (hidden)
+9) snoozed_until later today (currently hidden – flag as UX issue)
+10) state DONE (hidden)
+
+Acceptance Tests – Core Workflow
+T1. Load /today
+- Given API returns items across all buckets
+- Then counters match bucket counts
+- And each item appears in the correct column
+
+T2. Refresh
+- When user clicks Refresh
+- Then app re-queries /work-items and updates buckets
+
+T3. Quick Action: Done (single)
+- When user clicks Done on an item
+- Then item is removed from Today columns
+- And needs_action becomes false
+- And the action does not open the drawer
+
+T4. Quick Action: Snooze +1 day / +3 days (single)
+- When user clicks Snooze +1d
+- Then snoozed_until is set and item disappears from Today
+
+T5. Bulk Select + Bulk Done
+- When user Ctrl/Cmd-clicks two items
+- Then the bulk action bar appears with “2 selected”
+- When user clicks Bulk Done
+- Then both items disappear and selection clears
+
+T6. Keyboard Processing
+- When user presses “j” or “k”
+- Then focus moves through items
+- When user presses Enter
+- Then the drawer opens for the focused item
+- When user presses Escape
+- Then the drawer closes
+
+T7. Safety / Trust
+- No destructive action should be irreversible without an Undo path (even if only 10 seconds)
+- If an item disappears due to a filter (snooze, done, archive), show a toast explaining what happened
+
+Known UX Risks to Track
+R1. “limit=200 sorted by last_activity_at” can hide important items that are due soon but not recently active.
+R2. snoozed_until uses “today midnight” instead of “now”, hiding items snoozed to later the same day.
+R3. 25 item cap per column with no “View all” indicator can make users feel like items are lost.

@@ -1,0 +1,30 @@
+PAGES TEST MATRIX (IDEAS YOU CAN GROW OVER TIME)
+
+Today Page (E2E implemented in this repo)
+- Bucketing (Now/Next/New/Triage/Waiting)
+- Quick actions (Done, Snooze)
+- Bulk selection + bulk actions
+- Keyboard navigation (j/k, Enter, Escape)
+
+Workbench Page (next)
+- Pagination + filtering (type/domain/state/needs_action/search/company)
+- Open drawer from row
+- Update fields and verify optimistic UI
+- “Open in Workbench” deep links from other pages
+
+Inbox Page
+- “New”/untriaged items list
+- Convert to WorkItem, set type/domain/state
+
+Applications Page
+- Correct “Applications excludes TRIAGE” rule
+- Stage/status changes
+- Follow-up reminders (when you add them)
+
+Settings Page
+- Auto-sync toggle persisted
+- Gmail connect/disconnect states
+
+Auth Flow
+- “Connected” status UI
+- Reconnect after token invalid
